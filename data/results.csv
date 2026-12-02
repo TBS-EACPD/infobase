@@ -340,17 +340,6 @@ DR-drr23-1011,DR-10,PSEP-BVU00,"Canada can effectively mitigate, prepare for, re
 DR-drr24-1011,DR-10,PSEP-BVU00,"Canada can effectively mitigate, prepare for, respond to and recover from all-hazards events","Le Canada peut efficacement atténuer les événements tous risques, s’y préparer, intervenir, le cas échéant, et se rétablir",drr24
 DR-drr25-1011,DR-10,PSEP-BVU00,"Canada can effectively mitigate, prepare for, respond to and recover from all-hazards events","Le Canada peut efficacement atténuer les événements tous risques, s’y préparer, intervenir, le cas échéant, et se rétablir",drr25
 DR-dp26-1011,DR-10,PSEP-BVU00,"Canada can effectively mitigate, prepare for, respond to and recover from all-hazards events","Le Canada peut efficacement atténuer les événements tous risques, s’y préparer, intervenir, le cas échéant, et se rétablir",dp26
-DR-drr21-1012,DR-321,PCO-BWW00,Government‘s priorities are achieved,Les priorités du gouvernement sont réalisées,drr21
-DR-drr22-1012,DR-321,PCO-BWW00,Government‘s priorities are achieved,Les priorités du gouvernement sont réalisées,drr22
-DR-drr21-1013,DR-322,PCO-BWW00,Cabinet receives high quality advice,Le Cabinet reçoit des avis de grande qualité,drr21
-DR-drr22-1013,DR-322,PCO-BWW00,Cabinet receives high quality advice,Le Cabinet reçoit des avis de grande qualité,drr22
-DR-drr23-1013,DR-322,PCO-BWW00,Cabinet receives high quality advice,Le Cabinet reçoit des avis de grande qualité,drr23
-DR-drr24-1013,DR-322,PCO-BWW00,Cabinet receives high quality advice,Le Cabinet reçoit des avis de grande qualité,drr24
-DR-dp26-1013,DR-322,PCO-BWW00,Cabinet receives high quality advice,Le Cabinet reçoit des avis de grande qualité,dp26
-DR-drr21-1014,DR-323,PCO-BWW00,Cabinet and its committees focus on priorities,Le Cabinet et ses comités axent leurs efforts sur les priorités,drr21
-DR-drr22-1014,DR-323,PCO-BWW00,Cabinet and its committees focus on priorities,Le Cabinet et ses comités axent leurs efforts sur les priorités,drr22
-DR-drr23-1014,DR-323,PCO-BWW00,Cabinet and its committees focus on priorities,Le Cabinet et ses comités axent leurs efforts sur les priorités,drr23
-DR-drr24-1014,DR-323,PCO-BWW00,Cabinet and its committees focus on priorities,Le Cabinet et ses comités axent leurs efforts sur les priorités,drr24
 DR-drr21-1019,DR-71,CGC-BGB00,Farmers are fairly compensated for their grain.,Les producteurs sont dûment rémunérés pour leur grain.,drr21
 DR-drr22-1019,DR-71,CGC-BGB00,Farmers are fairly compensated for their grain.,Les producteurs sont dûment rémunérés pour leur grain.,drr22
 DR-drr23-1019,DR-71,CGC-BGB00,Farmers are fairly compensated for their grain.,Les producteurs sont dûment rémunérés pour leur grain.,drr23
@@ -1655,10 +1644,6 @@ DR-drr24-1465,DR-493,INAC-BWM00,Past injustices are recognized and resolved,Les 
 DR-drr25-1465,DR-493,INAC-BWM00,Past injustices are recognized and resolved,Les injustices passées sont reconnues et résolues,drr25
 DR-drr21-1468,DR-496,INAC-BWR00,Northern lands and resources are sustainably managed,Les terres et les ressources dans le Nord sont gérées de façon durable,drr21
 DR-drr22-1468,DR-496,INAC-BWR00,Northern lands and resources are sustainably managed,Les terres et les ressources dans le Nord sont gérées de façon durable,drr22
-DR-drr21-1469,DR-324,PCO-BWW00,Public Service priorities are achieved,Les priorités de la fonction publique sont réalisées,drr21
-DR-drr22-1469,DR-324,PCO-BWW00,Public Service priorities are achieved,Les priorités de la fonction publique sont réalisées,drr22
-DR-drr23-1469,DR-324,PCO-BWW00,Public Service priorities are achieved,Les priorités de la fonction publique sont réalisées,drr23
-DR-drr24-1469,DR-324,PCO-BWW00,Public Service priorities are achieved,Les priorités de la fonction publique sont réalisées,drr24
 DR-drr21-1472,DR-498,CASDO-BXZ00,"Research informs the next generation
 of standards.","La recherche informe Ia prochaine
 génération de normes.",drr21
@@ -2159,12 +2144,14 @@ DR-drr25-1738,DR-545,WDO-BYM00,Businesses are commercializing technology and ado
 DR-dp26-1738,DR-545,WDO-BYM00,Businesses are commercializing technology and adopting it in the Prairies.,Les entreprises commercialisent des technologies et les adoptent dans les Prairies.,dp26
 DR-drr23-1742,DR-569,FCAC-BUT00,Regulated entities comply with consumer protection measures,Les entités réglementées se conforment aux mesures de protection des consommateurs,drr23
 DR-drr24-1742,DR-569,FCAC-BUT00,Regulated entities comply with consumer protection measures,Les entités réglementées se conforment aux mesures de protection des consommateurs,drr24
+DR-drr25-1742,DR-569,FCAC-BUT00,Regulated entities comply with consumer protection measures,Les entités réglementées se conforment aux mesures de protection des consommateurs,drr25
 DR-dp26-1742,DR-569,FCAC-BUT00,Regulated entities comply with consumer protection measures,Les entités réglementées se conforment aux mesures de protection des consommateurs,dp26
 DR-drr23-1743,DR-177,GSC-BVV00,"Federal organizations have the products and services they need, when they need them, at the best value.","Les organisations fédérales disposent des produits et des services dont elles ont besoin, au moment opportun et au meilleur rapport qualité-prix.",drr23
 DR-drr24-1743,DR-177,GSC-BVV00,"Federal organizations have the products and services they need, when they need them, at the best value.","Les organisations fédérales disposent des produits et des services dont elles ont besoin, au moment opportun et au meilleur rapport qualité-prix.",drr24
 DR-drr25-1743,DR-177,GSC-BVV00,"Federal organizations have the products and services they need, when they need them, at the best value.","Les organisations fédérales disposent des produits et des services dont elles ont besoin, au moment opportun et au meilleur rapport qualité-prix.",drr25
 DR-drr23-1744,DR-570,FCAC-BUT00,Canadians’ financial resilience is improved,La résilience financière des Canadiens est améliorée,drr23
 DR-drr24-1744,DR-570,FCAC-BUT00,Canadians’ financial resilience is improved,La résilience financière des Canadiens est améliorée,drr24
+DR-drr25-1744,DR-570,FCAC-BUT00,Canadians’ financial resilience is improved,La résilience financière des Canadiens est améliorée,drr25
 DR-dp26-1744,DR-570,FCAC-BUT00,Canadians’ financial resilience is improved,La résilience financière des Canadiens est améliorée,dp26
 DR-drr23-1745,DR-546,WDO-BYM00,Communities are developing economically in the Prairies.,Les collectivités se développent sur le plan économique dans les Prairies.,drr23
 DR-drr24-1745,DR-546,WDO-BYM00,Communities are developing economically in the Prairies.,Les collectivités se développent sur le plan économique dans les Prairies.,drr24
@@ -2675,7 +2662,6 @@ DR-dp26-2440,DR-216,CSC-BUJ00,"Institutions are safe and secure for offenders, s
 DR-dp26-2441,DR-217,CSC-BUJ00,Offenders are managed in a humane manner,Les délinquants sont traités humainement,dp26
 DR-dp26-2443,DR-218,CSC-BUK00,"Offenders are prepared for their safe release from CSC's jurisdiction as law-abiding citizens, supporting their successful transition into the community.","Les délinquants sont préparés en vue de leur libération en toute sécurité d’un établissement du SCC à titre de citoyens respectueux des lois, ce qui favorise leur transition réussie dans la collectivité.",dp26
 DR-dp26-2445,DR-219,CSC-BUL00,Offenders are provided services and support while they are under community supervision for their safe and successful reintegration into the community,"Les délinquants bénéficient de services et d’un soutien pendant qu’ils sont sous surveillance dans la collectivité, afin qu’ils puissent effectuer en toute sécurité et avec succès leur réinsertion dans la collectivité",dp26
-DR-dp26-2450,DR-324,PCO-BWW00,Public Service Renewal priorities are achieved,Les priorités de la fonction publique sont réalisées,dp26
 DR-dp26-2451,DR-684,RCMP-BXI00,The RCMP provides policing services that meet the unique cultural needs of Indigenous communities,La GRC offre des services de police qui répondent aux besoins culturels uniques des communautés autochtones,dp26
 DR-dp26-2454,DR-685,CFGB-BUZ00,The Final Authority is able to rely on the Committee’s Findings and Recommendations in the military grievances decision-making process.,L’autorité de dernière instance est en mesure de se fier sur les conclusions et recommandations du Comité lors du processus de prise de décision entourant les griefs militaires,dp26
 DR-dp26-2457,DR-686,NSICP-BUE00,The Secretariat ensures the Committee is able to complete its annual report,Le Secrétariat veille à ce que le Comité soit en mesure de compléter son rapport annuel,dp26
@@ -2692,7 +2678,30 @@ DR-drr25-2504,DR-663,ND-BYY00,Canada’s Civilian fleet has the capability to me
 DR-dp26-2504,DR-663,ND-BYY00,Canada’s Civilian fleet has the capability to meet established service standards for clients,La flotte civile du Canada est en mesure de respecter les normes de service établies pour les clients,dp26
 DR-drr25-2505,DR-664,ND-BYY00,Canadian Coast Guard has the capability to respond to on-water incidents,Garde côtière canadienne est en mesure d’intervenir en cas d’incidents en mer,drr25
 DR-dp26-2505,DR-664,ND-BYY00,Canadian Coast Guard has the capability to respond to on-water incidents,Garde côtière canadienne est en mesure d’intervenir en cas d’incidents en mer,dp26
-DR-dp26-2506,DR-321,PCO-BWW00,Government‘s priorities are achieved,Les priorités du gouvernement sont réalisées,dp26
+DR-drr21-2515,DR-321,PCO-BWW00,Government‘s priorities are achieved,Les priorités du gouvernement sont réalisées,drr21
+DR-drr22-2515,DR-321,PCO-BWW00,Government‘s priorities are achieved,Les priorités du gouvernement sont réalisées,drr22
+DR-drr23-2515,DR-321,PCO-BWW00,Government‘s priorities are achieved,Les priorités du gouvernement sont réalisées,drr23
+DR-drr24-2515,DR-321,PCO-BWW00,Government‘s priorities are achieved,Les priorités du gouvernement sont réalisées,drr24
+DR-drr25-2515,DR-321,PCO-BWW00,Government‘s priorities are achieved,Les priorités du gouvernement sont réalisées,drr25
+DR-dp26-2515,DR-321,PCO-BWW00,Government‘s priorities are achieved,Les priorités du gouvernement sont réalisées,dp26
+DR-drr21-2516,DR-322,PCO-BWW00,Cabinet receives high quality advice,Le Cabinet reçoit des avis de grande qualité,drr21
+DR-drr22-2516,DR-322,PCO-BWW00,Cabinet receives high quality advice,Le Cabinet reçoit des avis de grande qualité,drr22
+DR-drr23-2516,DR-322,PCO-BWW00,Cabinet receives high quality advice,Le Cabinet reçoit des avis de grande qualité,drr23
+DR-drr24-2516,DR-322,PCO-BWW00,Cabinet receives high quality advice,Le Cabinet reçoit des avis de grande qualité,drr24
+DR-drr25-2516,DR-322,PCO-BWW00,Cabinet receives high quality advice,Le Cabinet reçoit des avis de grande qualité,drr25
+DR-dp26-2516,DR-322,PCO-BWW00,Cabinet receives high quality advice,Le Cabinet reçoit des avis de grande qualité,dp26
+DR-drr21-2520,DR-323,PCO-BWW00,Cabinet and its committees focus on priorities,Le Cabinet et ses comités axent leurs efforts sur les priorités,drr21
+DR-drr22-2520,DR-323,PCO-BWW00,Cabinet and its committees focus on priorities,Le Cabinet et ses comités axent leurs efforts sur les priorités,drr22
+DR-drr23-2521,DR-683,PCO-BWW00,Cabinet decision-making process runs smoothly to help implement the Government’s agenda,Le bon fonctionnement du processus décisionnel du Cabinet est assuré pour faciliter la mise en œuvre du programme du gouvernement,drr23
+DR-drr24-2521,DR-683,PCO-BWW00,Cabinet decision-making process runs smoothly to help implement the Government’s agenda,Le bon fonctionnement du processus décisionnel du Cabinet est assuré pour faciliter la mise en œuvre du programme du gouvernement,drr24
+DR-drr25-2521,DR-683,PCO-BWW00,Cabinet decision-making process runs smoothly to help implement the Government’s agenda,Le bon fonctionnement du processus décisionnel du Cabinet est assuré pour faciliter la mise en œuvre du programme du gouvernement,drr25
+DR-dp26-2521,DR-683,PCO-BWW00,Cabinet decision-making process runs smoothly to help implement the Government’s agenda,Le bon fonctionnement du processus décisionnel du Cabinet est assuré pour faciliter la mise en œuvre du programme du gouvernement,dp26
+DR-drr21-2524,DR-324,PCO-BWW00,Public Service priorities are achieved,Les priorités de la fonction publique sont réalisées,drr21
+DR-drr22-2524,DR-324,PCO-BWW00,Public Service priorities are achieved,Les priorités de la fonction publique sont réalisées,drr22
+DR-drr23-2525,DR-324,PCO-BWW00,Public Service Renewal priorities are achieved,Les priorités relatives au renouvellement de de la fonction publique sont réalisées,drr23
+DR-drr24-2525,DR-324,PCO-BWW00,Public Service Renewal priorities are achieved,Les priorités relatives au renouvellement de de la fonction publique sont réalisées,drr24
+DR-drr25-2525,DR-324,PCO-BWW00,Public Service Renewal priorities are achieved,Les priorités relatives au renouvellement de de la fonction publique sont réalisées,drr25
+DR-dp26-2525,DR-324,PCO-BWW00,Public Service Renewal priorities are achieved,Les priorités relatives au renouvellement de de la fonction publique sont réalisées,dp26
 Program-drr21-28,Program-28,HRSD-BGM05,Access to early learning and child care is increased.,L’accès à l’apprentissage et à la garde des jeunes enfants est accru.,drr21
 Program-drr22-28,Program-28,HRSD-BGM05,Access to early learning and child care is increased.,L’accès à l’apprentissage et à la garde des jeunes enfants est accru.,drr22
 Program-drr21-50,Program-50,HRSD-BGO11,"Students in Post-Secondary Education completing Work-Integrated Learning placements are better prepared to pursue employment opportunities with ""work-ready"" skills sought by employers.",Les étudiants d’un établissement postsecondaire qui terminent un stage d’apprentissage intégré au travail sont mieux préparés à postuler pour des emplois exigeant des compétences générales recherchées par les employeurs.,drr21
@@ -7695,6 +7704,7 @@ Program-drr24-4677,Program-1554,H-BVG21,Provinces and Territories and health car
 Program-drr23-4678,Program-1555,H-BVG21,Stakeholders implement improvements in health or social services across health care systems,Les intervenants mettent en œuvre des améliorations aux services de santé ou services sociaux dans tous les systèmes de soins de santé,drr23
 Program-drr23-4682,Program-1556,FCAC-BUT02,"Canadians’ financial resilience is strengthened by FCAC initiatives, including mobilizing the financial ecosystem","La résilience financière des Canadiens est renforcée par les initiatives de l’ACFC, y compris la mobilisation de l’écosystème financier",drr23
 Program-drr24-4682,Program-1556,FCAC-BUT02,"Canadians’ financial resilience is strengthened by FCAC initiatives, including mobilizing the financial ecosystem","La résilience financière des Canadiens est renforcée par les initiatives de l’ACFC, y compris la mobilisation de l’écosystème financier",drr24
+Program-drr25-4682,Program-1556,FCAC-BUT02,"Canadians’ financial resilience is strengthened by FCAC initiatives, including mobilizing the financial ecosystem","La résilience financière des Canadiens est renforcée par les initiatives de l’ACFC, y compris la mobilisation de l’écosystème financier",drr25
 Program-dp26-4682,Program-1556,FCAC-BUT02,"Canadians’ financial resilience is strengthened by FCAC initiatives, including mobilizing the financial ecosystem","La résilience financière des Canadiens est renforcée par les initiatives de l’ACFC, y compris la mobilisation de l’écosystème financier",dp26
 Program-drr23-4686,Program-1509,WDO-BYM04,Prairie community economic development is supported.,Le développement économique communautaire des Prairies est soutenu.,drr23
 Program-drr24-4686,Program-1509,WDO-BYM04,Prairie community economic development is supported.,Le développement économique communautaire des Prairies est soutenu.,drr24
