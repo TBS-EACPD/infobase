@@ -5,6 +5,7 @@ import { businessConstants } from "src/models/businessConstants";
 import { Program, CRSO } from "src/models/subjects";
 
 import { trivial_text_maker, run_template } from "src/models/text";
+import { sort_by_ordering } from "src/models/utils/sort_by_ordering";
 
 import { assign_to_dev_helper_namespace } from "src/core/assign_to_dev_helper_namespace";
 import { formats } from "src/core/format";
@@ -63,7 +64,7 @@ class Result {
     return id_indexed_results[id];
   }
   static get_entity_results(id) {
-    return entity_indexed_results[id] || [];
+    return sort_by_ordering(entity_indexed_results[id] || []);
   }
   static create_and_register(def) {
     const { id, subject_id, name } = def;
@@ -100,7 +101,21 @@ class Result {
     Object.assign(this, fields);
   }
   get indicators() {
-    return Indicator.lookup_by_result_id(this.id);
+    const indicator_date = (ind) =>
+      _.isNumber(ind.target_year)
+        ? ind.target_year + (ind.target_month || 0) / 12
+        : Infinity;
+
+    return _.chain(Indicator.lookup_by_result_id(this.id))
+      .sortBy(indicator_date)
+      .thru((indicators) =>
+        sort_by_ordering(
+          indicators,
+          (indicator) => indicator.ordering,
+          () => ""
+        )
+      )
+      .value();
   }
   get subject_type() {
     return "result";

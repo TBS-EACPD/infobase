@@ -5,6 +5,7 @@ import { createSelector } from "reselect";
 import { TrivialTM as TM, Format } from "src/components/index";
 
 import { run_template } from "src/models/text";
+import { ordering_sort_value } from "src/models/utils/sort_by_ordering";
 import { year_templates } from "src/models/years";
 
 import { Table } from "src/tables/TableClass";
@@ -176,7 +177,21 @@ export const create_sort_func_selector = () => {
       const attr_getter = attr_getters[sort_col];
 
       return (list) => {
-        let sorted = _.sortBy(list, attr_getter);
+        // Official order is the tie-break. Descending sorts reverse the whole
+        // list, so pre-sort ties in the opposite direction and the reverse
+        // puts them back.
+        const directed = (value) => (is_descending ? -value : value);
+        const with_official_order = _.sortBy(list, [
+          (node) =>
+            directed(
+              ordering_sort_value(_.get(node, "data.subject.crso.ordering"))
+            ),
+          (node) =>
+            directed(ordering_sort_value(_.get(node, "data.subject.ordering"))),
+          (node) => node.data.name || "",
+        ]);
+
+        let sorted = _.sortBy(with_official_order, attr_getter);
         if (is_descending) {
           sorted = _.reverse(sorted);
         }

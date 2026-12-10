@@ -7,6 +7,7 @@ import {
 } from "../loader_utils.js";
 import {
   str_type,
+  number_type,
   bilingual,
   pkey_type,
   parent_fkey_type,
@@ -98,6 +99,7 @@ export default function define_core_subjects(model_singleton) {
     is_internal_service: { type: Boolean },
     is_crown: { type: Boolean },
     is_active: { type: Boolean },
+    ordering: number_type,
     ...bilingual("name", { ...str_type, required: true }),
     ...bilingual("old_name", str_type),
     ...bilingual("description", str_type),
@@ -126,6 +128,7 @@ export default function define_core_subjects(model_singleton) {
     ...bilingual("name", str_type),
     ...bilingual("description", str_type),
     is_active: { type: Boolean },
+    ordering: number_type,
   });
   CrsoSchema.index(
     {

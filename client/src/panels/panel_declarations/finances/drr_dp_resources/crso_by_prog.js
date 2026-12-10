@@ -7,7 +7,9 @@ import { declare_panel } from "src/panels/PanelRegistry";
 
 import { create_text_maker_component } from "src/components/index";
 
+import { Program } from "src/models/subjects";
 import { run_template } from "src/models/text";
+import { sort_by_ordering } from "src/models/utils/sort_by_ordering";
 import { year_templates, actual_to_planned_gap_year } from "src/models/years";
 
 import { infobase_colors } from "src/core/color_schemes";
@@ -79,7 +81,11 @@ const render_resource_type =
       <InfographicPanel {...{ title, sources, datasets, footnotes }}>
         <PlannedProgramResources
           years_with_gap_year={is_fte ? fte_years : exp_years}
-          programs={_.sortBy(is_fte ? fte_data : exp_data, "label")}
+          programs={sort_by_ordering(
+            is_fte ? fte_data : exp_data,
+            (row) => row.ordering,
+            (row) => row.label
+          )}
           colors={colors}
           text={text}
           gap_year={is_fte ? fte_gap_year : exp_gap_year}
@@ -301,14 +307,23 @@ const get_calculate_func =
       Both exp and fte data is returned in either case so the render can ensure consistency in the association of colour to program names
       across the two panels
     */
+    const program_ordering = (row) => {
+      const program = Program.lookup_by_dept_id_and_activity_code(
+        subject.dept.id,
+        row.activity_code
+      );
+      return program && program.ordering;
+    };
     const exp_data = _.map(queried_exp.data, (row) => ({
       label: row.prgm,
+      ordering: program_ordering(row),
       data: exp_years_with_gap_year.map((col) =>
         _.isUndefined(row[col]) ? null : row[col]
       ),
     }));
     const fte_data = _.map(queried_fte.data, (row) => ({
       label: row.prgm,
+      ordering: program_ordering(row),
       data: fte_years_with_gap_year.map((col) =>
         _.isUndefined(row[col]) ? null : row[col]
       ),

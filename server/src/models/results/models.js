@@ -23,6 +23,7 @@ export default function (model_singleton) {
     subject_id: parent_fkey_type(),
     ...bilingual("name", str_type),
     doc: str_type,
+    ordering: number_type,
   });
 
   const ResultCountSchema = mongoose.Schema({
@@ -107,6 +108,7 @@ export default function (model_singleton) {
     ...bilingual_str("target_explanation"),
     ...bilingual_str("result_explanation"),
     doc: str_type,
+    ordering: number_type,
     status_key: str_type,
     ...bilingual_str("methodology"),
     // Want to populate certain indicator fields with their previous year value as available

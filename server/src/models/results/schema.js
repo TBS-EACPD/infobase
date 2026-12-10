@@ -85,6 +85,7 @@ ${_.reduce(
     parent_id: String
     name: String
     doc: String
+    ordering: Float
     indicators(doc: String): [Indicator]
   }
 
@@ -94,6 +95,7 @@ ${_.reduce(
     result_id: String
     name: String
     doc: String
+    ordering: Float
     
     target_year: Int
     target_month: Int

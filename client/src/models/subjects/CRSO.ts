@@ -3,6 +3,7 @@ import _ from "lodash";
 import { trivial_text_maker } from "src/models/text";
 
 import { make_store } from "src/models/utils/make_store";
+import { sort_by_ordering } from "src/models/utils/sort_by_ordering";
 
 import { BaseSubjectFactory } from "./BaseSubjectFactory";
 
@@ -19,6 +20,7 @@ type CRSODef = {
   is_active: boolean;
   is_drf: boolean;
   is_internal_service: boolean;
+  ordering?: number;
 };
 
 // Interface merging to fill in type system blind spot, see note on Object.assign(this, def) in BaseSubjectFactory's constructor, pending future TS features
@@ -38,7 +40,7 @@ export class CRSO extends BaseSubjectFactory<CRSODef, typeof crso_subject_type>(
     return Dept.store.lookup(this.dept_id);
   }
   get programs() {
-    return _.map(this.program_ids, Program.store.lookup);
+    return sort_by_ordering(_.map(this.program_ids, Program.store.lookup));
   }
 
   get has_planned_spending() {

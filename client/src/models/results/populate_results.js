@@ -121,6 +121,7 @@ doc
 
 target_year
 target_month
+ordering
 
 target_type
 target_min
@@ -160,6 +161,7 @@ ${doc}_results: results(doc: "${doc}") {
   parent_id
   name
   doc
+  ordering
 
   indicators {
     ${indicator_query_fragment}
@@ -258,6 +260,7 @@ function extract_flat_data_from_results_hierarchies(
             subject_id: subject.id,
             name: result.name,
             doc: result.doc,
+            ordering: result.ordering,
           });
 
           _.each(result.indicators, (indicator) => {

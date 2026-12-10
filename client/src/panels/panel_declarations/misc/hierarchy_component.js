@@ -5,6 +5,7 @@ import React, { Fragment } from "react";
 import { create_text_maker_component } from "src/components/index";
 
 import { Gov, Dept } from "src/models/subjects";
+import { ordering_sort_value } from "src/models/utils/sort_by_ordering";
 
 import { lang } from "src/core/injected_build_constants";
 
@@ -68,6 +69,17 @@ function sort_by_name_current_subject_dead(nodes) {
     .sortBy("name")
     .sortBy((node) => !node.current_subject)
     .sortBy("dead")
+    .value();
+}
+
+// Official sequence when the row has one. Unnumbered rows keep the previous
+// presentation order: ended items last, the open subject first, then name.
+function sort_by_ordering_then_presentation(nodes) {
+  return _.chain(nodes)
+    .sortBy("name")
+    .sortBy((node) => !node.current_subject)
+    .sortBy("dead")
+    .sortBy((node) => ordering_sort_value(node.ordering))
     .value();
 }
 
@@ -209,17 +221,19 @@ export const org_internal_hierarchy = ({
       is_cr: crso.is_cr,
       href: crso.is_cr && href_generator(crso),
       dead: !crso.is_active,
+      ordering: crso.ordering,
       children: _.chain(crso.programs)
         .filter((program) => !program.is_fake)
         .map((prog) => ({
           name: prog.name,
           href: href_generator(prog),
           dead: !prog.is_active,
+          ordering: prog.ordering,
         }))
-        .thru((programs) => sort_by_name_current_subject_dead(programs))
+        .thru((programs) => sort_by_ordering_then_presentation(programs))
         .value(),
     }))
-    .thru((crsos) => sort_by_name_current_subject_dead(crsos))
+    .thru((crsos) => sort_by_ordering_then_presentation(crsos))
     .value(),
 });
 
@@ -248,6 +262,7 @@ export const program_hierarchy = ({
           name: crso.name,
           href: crso.is_cr && href_generator(crso),
           dead: !crso.is_active,
+          ordering: crso.ordering,
           children:
             show_cousins || is_parent(crso)
               ? _.chain(crso.programs)
@@ -258,14 +273,15 @@ export const program_hierarchy = ({
                     current_subject: is_subject(prog),
                     href: href_generator(prog),
                     dead: !prog.is_active,
+                    ordering: prog.ordering,
                   }))
                   .thru((programs) =>
-                    sort_by_name_current_subject_dead(programs)
+                    sort_by_ordering_then_presentation(programs)
                   )
                   .value()
               : null,
         }))
-        .thru((crsos) => sort_by_name_current_subject_dead(crsos))
+        .thru((crsos) => sort_by_ordering_then_presentation(crsos))
         .value(),
     },
   ];
@@ -366,6 +382,7 @@ export const crso_hierarchy = ({ subject, href_generator }) => {
                 href: crso.is_cr && href_generator(crso),
                 current_subject: is_subject(crso),
                 dead: !crso.is_active,
+                ordering: crso.ordering,
                 //program
                 children: _.chain(crso.programs)
                   .filter((program) => !program.is_fake)
@@ -374,13 +391,14 @@ export const crso_hierarchy = ({ subject, href_generator }) => {
                     name: prg.name,
                     href: href_generator(prg),
                     dead: prg.is_dead,
+                    ordering: prg.ordering,
                   }))
                   .thru((programs) =>
-                    sort_by_name_current_subject_dead(programs)
+                    sort_by_ordering_then_presentation(programs)
                   )
                   .value(),
               }))
-              .thru((crsos) => sort_by_name_current_subject_dead(crsos))
+              .thru((crsos) => sort_by_ordering_then_presentation(crsos))
               .value(),
           },
         ],
@@ -419,8 +437,11 @@ export const crso_pi_hierarchy = ({ subject, href_generator }) => ({
                   name: prg.name,
                   href: href_generator(prg),
                   dead: !prg.is_active,
+                  ordering: prg.ordering,
                 }))
-                .thru((programs) => sort_by_name_current_subject_dead(programs))
+                .thru((programs) =>
+                  sort_by_ordering_then_presentation(programs)
+                )
                 .value(),
             },
           ],
@@ -455,8 +476,9 @@ export const crso_gov_hierarchy = ({ subject, href_generator }) => {
                 name: crso.name,
                 href: crso.is_cr && href_generator(crso),
                 current_subject: is_subject(crso),
+                ordering: crso.ordering,
               }))
-              .thru((crsos) => sort_by_name_current_subject_dead(crsos))
+              .thru((crsos) => sort_by_ordering_then_presentation(crsos))
               .value(),
           },
         ],

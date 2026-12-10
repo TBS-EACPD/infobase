@@ -155,6 +155,7 @@ export type Crso = SubjectI & {
   id?: Maybe<Scalars['String']>;
   is_active?: Maybe<Scalars['Boolean']>;
   name?: Maybe<Scalars['String']>;
+  ordering?: Maybe<Scalars['Float']>;
   org?: Maybe<Org>;
   programs?: Maybe<Array<Maybe<Program>>>;
   results?: Maybe<Array<Maybe<Result>>>;
@@ -223,6 +224,7 @@ export type Indicator = {
   measure?: Maybe<Scalars['String']>;
   methodology?: Maybe<Scalars['String']>;
   name?: Maybe<Scalars['String']>;
+  ordering?: Maybe<Scalars['Float']>;
   previous_year_actual_result?: Maybe<Scalars['String']>;
   previous_year_gba_plus?: Maybe<Scalars['Boolean']>;
   previous_year_measure?: Maybe<Scalars['String']>;
@@ -432,6 +434,7 @@ export type Program = SubjectI & {
   is_internal_service?: Maybe<Scalars['Boolean']>;
   name?: Maybe<Scalars['String']>;
   old_name?: Maybe<Scalars['String']>;
+  ordering?: Maybe<Scalars['Float']>;
   org?: Maybe<Org>;
   pidrlinks?: Maybe<Array<Maybe<PidrLink>>>;
   program_fte?: Maybe<Array<Maybe<ProgramFte>>>;
@@ -521,6 +524,7 @@ export type Result = {
   id?: Maybe<Scalars['String']>;
   indicators?: Maybe<Array<Maybe<Indicator>>>;
   name?: Maybe<Scalars['String']>;
+  ordering?: Maybe<Scalars['Float']>;
   parent_id?: Maybe<Scalars['String']>;
   stable_id?: Maybe<Scalars['String']>;
 };

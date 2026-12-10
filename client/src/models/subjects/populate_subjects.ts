@@ -11,6 +11,14 @@ import { Program, ProgramTag } from "./Program";
 
 const is_en = lang === "en";
 
+const parse_ordering = (value: string | undefined): number | undefined => {
+  if (typeof value === "undefined" || value.trim() === "") {
+    return undefined;
+  }
+  const n = Number(value);
+  return Number.isFinite(n) ? n : undefined;
+};
+
 export const populate_depts = (
   ministries: ParsedCsvWithUndefineds,
   ministers: ParsedCsvWithUndefineds,
@@ -184,7 +192,16 @@ export const populate_crsos = (
 ) =>
   _.each(
     crso,
-    ({ id, dept_code, name, desc, is_active, is_drf, is_internal_service }) => {
+    ({
+      id,
+      dept_code,
+      name,
+      desc,
+      is_active,
+      is_drf,
+      is_internal_service,
+      ordering,
+    }) => {
       CRSO.store.create_and_register({
         ...enforced_required_fields({
           id,
@@ -207,6 +224,7 @@ export const populate_crsos = (
         is_active: is_active === "1",
         is_drf: is_drf === "1",
         is_internal_service: is_internal_service === "1",
+        ordering: parse_ordering(ordering),
       });
     }
   );
@@ -229,6 +247,7 @@ export const populate_programs_and_tags = (
       is_active,
       is_internal_service,
       is_fake_program,
+      ordering,
     }) => {
       if (
         typeof dept_code === "undefined" ||
@@ -254,6 +273,7 @@ export const populate_programs_and_tags = (
         is_active: is_active === "1",
         is_internal_service: is_internal_service === "1",
         is_fake: is_fake_program === "1",
+        ordering: parse_ordering(ordering),
 
         tag_ids: _.chain(tags_to_programs)
           .filter(
