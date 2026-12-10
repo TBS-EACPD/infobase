@@ -4,6 +4,7 @@ import React from "react";
 import { createSelector } from "reselect";
 
 import { trivial_text_maker } from "src/models/text";
+import { ordering_sort_value } from "src/models/utils/sort_by_ordering";
 
 import { AbstractExplorerScheme } from "src/explorer_common/abstract_explorer_scheme";
 import {
@@ -53,6 +54,10 @@ function create_rooted_resource_hierarchy({ year, root_subject }) {
         }
 
         return _.chain(subject.programs)
+          .sortBy((prog) => prog.name)
+          .sortBy((prog) => ordering_sort_value(prog.ordering))
+          .sortBy((prog) => ordering_sort_value(prog.crso.ordering))
+          .sortBy((prog) => prog.dept.name)
           .groupBy((prog) => prog.dept.name)
           .map((progs, org_name) =>
             _.map(progs, (prog) => ({

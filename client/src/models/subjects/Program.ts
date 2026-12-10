@@ -22,6 +22,7 @@ type ProgramDef = {
   is_active: boolean;
   is_internal_service: boolean;
   is_fake: boolean;
+  ordering?: number;
 };
 
 // Interface merging to fill in type system blind spot, see note on Object.assign(this, def) in BaseSubjectFactory's constructor, pending future TS features

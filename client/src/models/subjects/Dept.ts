@@ -3,6 +3,7 @@ import _ from "lodash";
 import { trivial_text_maker } from "src/models/text";
 
 import { make_store } from "src/models/utils/make_store";
+import { sort_by_ordering } from "src/models/utils/sort_by_ordering";
 
 import { sanitized_marked } from "src/general_utils";
 
@@ -134,7 +135,7 @@ export class Dept extends BaseSubjectFactory<DeptDef, typeof dept_subject_type>(
   }
 
   get crsos() {
-    return _.map(this.crso_ids, CRSO.store.lookup);
+    return sort_by_ordering(_.map(this.crso_ids, CRSO.store.lookup));
   }
   get program_ids() {
     return _.map(this.programs, "id");

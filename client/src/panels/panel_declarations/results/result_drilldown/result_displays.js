@@ -9,6 +9,7 @@ import {
 } from "src/panels/panel_declarations/results/result_text_provider";
 
 import { Indicator, result_docs } from "src/models/results";
+import { ordering_sort_value } from "src/models/utils/sort_by_ordering";
 
 import { infographic_href_template } from "src/link_utils";
 
@@ -133,11 +134,18 @@ export const ResultNodeContent = ({
           <TM k="programs_tagged_as_dr_contributors" />
         </div>
         <ul>
-          {_.map(contributing_programs, (prog) => (
-            <li key={prog.id}>
-              <a href={infographic_href_template(prog)}>{prog.name}</a>
-            </li>
-          ))}
+          {_.chain(contributing_programs)
+            .sortBy((prog) => prog.name)
+            .sortBy((prog) => ordering_sort_value(prog.ordering))
+            .sortBy((prog) =>
+              ordering_sort_value(prog.crso && prog.crso.ordering)
+            )
+            .map((prog) => (
+              <li key={prog.id}>
+                <a href={infographic_href_template(prog)}>{prog.name}</a>
+              </li>
+            ))
+            .value()}
         </ul>
       </div>
     )}

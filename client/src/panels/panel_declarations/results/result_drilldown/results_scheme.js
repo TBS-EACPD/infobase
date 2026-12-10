@@ -3,6 +3,7 @@ import { createSelector } from "reselect";
 
 import { Indicator } from "src/models/results";
 import { get_subject_instance_by_guid } from "src/models/subjects";
+import { ordering_sort_value } from "src/models/utils/sort_by_ordering";
 
 import { ensure_loaded } from "src/core/ensure_loaded";
 
@@ -85,7 +86,17 @@ export default class ResultsExplorer extends AbstractExplorerScheme {
 
   @cached_property
   get_sort_func_selector() {
-    const sort_func = (list) => _.sortBy(list, "data.name");
+    // Results and programs can be siblings, but their ordering numbers are
+    // separate sequences. Keep results ahead of programs, then follow ordering.
+    const sibling_group = (node) => (node.data.type === "program" ? 1 : 0);
+
+    const sort_func = (list) =>
+      _.sortBy(list, [
+        sibling_group,
+        (node) => ordering_sort_value(node.data.group_ordering),
+        (node) => ordering_sort_value(node.data.ordering),
+        (node) => node.data.name || "",
+      ]);
     return (_state) => sort_func;
   }
 

@@ -5,6 +5,7 @@ import { results_resource_fragment } from "src/panels/panel_declarations/results
 
 import * as Results from "src/models/results";
 import { Dept, get_subject_instance_by_guid } from "src/models/subjects";
+import { ordering_sort_value } from "src/models/utils/sort_by_ordering";
 
 import {
   filter_hierarchy,
@@ -20,6 +21,7 @@ function result_to_node(result, parent_id) {
     data: {
       type: result.is_dr ? "dr" : "result",
       name: result.name,
+      ordering: result.ordering,
       result,
       contributing_programs: result.contributing_programs,
     },
@@ -100,14 +102,21 @@ export function create_full_results_hierarchy({ subject_guid, doc }) {
                 subject: org,
                 type: "dept",
               },
-              children: _.map(progs, (prog) => ({
-                id: `${node_id}-${prog.guid}`,
-                data: {
-                  name: `${prog.name}`,
-                  subject: prog,
-                  type: "program",
-                },
-              })),
+              children: _.chain(progs)
+                .sortBy((prog) => prog.name)
+                .sortBy((prog) => ordering_sort_value(prog.ordering))
+                .sortBy((prog) => ordering_sort_value(prog.crso.ordering))
+                .map((prog) => ({
+                  id: `${node_id}-${prog.guid}`,
+                  data: {
+                    name: `${prog.name}`,
+                    subject: prog,
+                    type: "program",
+                    ordering: prog.ordering,
+                    group_ordering: prog.crso.ordering,
+                  },
+                }))
+                .value(),
             };
           })
           .value();
@@ -125,6 +134,7 @@ export function create_full_results_hierarchy({ subject_guid, doc }) {
               subject: crso,
               type: "cr",
               name: crso.name,
+              ordering: crso.ordering,
               resources: get_resources(crso),
             },
           }))
@@ -140,6 +150,7 @@ export function create_full_results_hierarchy({ subject_guid, doc }) {
               name: prog.name,
               subject: prog,
               type: "program",
+              ordering: prog.ordering,
               resources: get_resources(prog),
             },
           }));
@@ -164,11 +175,13 @@ export function create_full_results_hierarchy({ subject_guid, doc }) {
         return _.chain(result.indicators)
           .filter({ doc })
           .sortBy(indicator_date_sorter)
+          .sortBy((indicator) => ordering_sort_value(indicator.ordering))
           .map((indicator) => ({
             id: `${parent_id}-${indicator.id}`,
             data: {
               indicator,
               type: "indicator",
+              ordering: indicator.ordering,
             },
           }))
           .value();

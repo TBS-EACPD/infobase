@@ -71,6 +71,7 @@ const schema = `
     activity_code: String
     is_active: Boolean
     is_internal_service: Boolean
+    ordering: Float
 
     org: Org
     crso: Crso      
@@ -86,6 +87,7 @@ const schema = `
     subject_type: String
     description: String
     is_active: Boolean
+    ordering: Float
 
     org: Org
     programs: [Program]
