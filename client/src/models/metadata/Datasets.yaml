@@ -12,6 +12,10 @@ transfer_payments_open_data_link:
   en: https://open.canada.ca/data/en/dataset/a35cf382-690c-4221-a971-cf0fd189a46f/resource/b54512ea-1257-4eb6-b968-a5f8e700c53a
   fr: https://ouvert.canada.ca/data/fr/dataset/a35cf382-690c-4221-a971-cf0fd189a46f/resource/b54512ea-1257-4eb6-b968-a5f8e700c53a
 
+recipient_dataset:
+  en: Recipients of Transfer Payments
+  fr: Bénéficiaires des paiements de transfert
+
 org_vote_stat_dataset:
   en: Authorities and Expenditures
   fr: Autorisations et dépenses
