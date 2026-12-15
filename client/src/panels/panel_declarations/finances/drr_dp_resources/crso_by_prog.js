@@ -15,6 +15,7 @@ import {
 } from "src/models/finances/finance_panels";
 
 import { run_template } from "src/models/text";
+import { sort_by_ordering } from "src/models/utils/sort_by_ordering";
 
 import { infobase_colors } from "src/core/color_schemes";
 import { is_a11y_mode } from "src/core/injected_build_constants";
