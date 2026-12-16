@@ -120,6 +120,8 @@ const slice_fields = {
     "org_vote_stat_estimates",
     "org_sobjs",
     "org_transfer_payments",
+    "program_sobjs",
+    "program_vote_stat",
   ],
   dept: [
     "program_spending",

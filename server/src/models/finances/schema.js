@@ -10,6 +10,8 @@ const schema = `
     org_sobjs: [OrgSobjs]
     program_spending: [ProgramSpending]
     program_fte: [ProgramFte]
+    program_sobjs: [ProgramSobjs]
+    program_vote_stat: [ProgramVoteStat]
     has_finance_data: Boolean
   }
 
@@ -104,12 +106,17 @@ const schema = `
   type ProgramSobjs{
     program_id: String
     so_num: Float
+    pa_last_year_5: Float
+    pa_last_year_4: Float
     pa_last_year_3: Float
     pa_last_year_2: Float
     pa_last_year: Float
   }
   type ProgramVoteStat{
+    program_id: String
     vs_type: String
+    pa_last_year_5: Float
+    pa_last_year_4: Float
     pa_last_year_3: Float
     pa_last_year_2: Float
     pa_last_year: Float
@@ -172,6 +179,8 @@ export default function ({ loaders, models }) {
     OrgVoteStatEstimates,
     OrgTransferPayments,
     OrgSobjs,
+    ProgramSobjs,
+    ProgramVoteStat,
     ProgramSpending,
     ProgramFte,
   } = models;
@@ -229,6 +238,8 @@ export default function ({ loaders, models }) {
       org_sobjs: () => OrgSobjs.find({}).lean().exec(),
       program_spending: () => ProgramSpending.find({}).lean().exec(),
       program_fte: () => ProgramFte.find({}).lean().exec(),
+      program_sobjs: () => ProgramSobjs.find({}).lean().exec(),
+      program_vote_stat: () => ProgramVoteStat.find({}).lean().exec(),
       has_finance_data: () => gov_has_finance_data(),
     },
     Org: {

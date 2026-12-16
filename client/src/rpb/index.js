@@ -3,6 +3,7 @@ import React, { Fragment } from "react";
 
 import { withRouter } from "react-router";
 
+import { load_datasets } from "src/models/finances/dataset_rows";
 import { get_footnotes_by_subject_and_topic } from "src/models/footnotes/footnotes";
 import { get_subject_instance_by_guid } from "src/models/subjects";
 
@@ -18,7 +19,7 @@ import {
 import { LeafSpinner, LabeledBox, StatelessModal } from "src/components";
 
 import { SafeJSURL } from "src/general_utils";
-import { Table } from "src/tables/TableClass";
+import { get_datasets, lookup_dataset } from "src/tables/dataset_catalog";
 
 import { GranularView } from "./granular_view";
 import { rpb_link } from "./rpb_link";
@@ -42,7 +43,7 @@ function get_default_grouping_for_table(table) {
 
 //returns a the proposed new slice of state that will change when a new table is selected
 function get_default_state_for_new_table(table_id) {
-  const table = Table.store.lookup(table_id);
+  const table = lookup_dataset(table_id);
   const columns = _.map(get_all_data_columns_for_table(table), "nick");
   return {
     table: table_id,
@@ -136,10 +137,12 @@ class RPB extends React.Component {
       loading: true,
       table_picking: false,
     });
-    ensure_loaded({
-      table_keys: [table_id],
-      footnotes_for: "all",
-    }).then(() => {
+    Promise.all([
+      ensure_loaded({
+        footnotes_for: "all",
+      }),
+      load_datasets([table_id]),
+    ]).then(() => {
       this.table_handlers.on_switch_table(table_id);
     });
   }
@@ -155,7 +158,7 @@ class RPB extends React.Component {
     const { broken_url } = this.props;
     const { columns: data_columns, grouping } = this.state;
 
-    const table = this.state.table && Table.store.lookup(this.state.table);
+    const table = this.state.table && lookup_dataset(this.state.table);
 
     const subject =
       this.state.subject && get_subject_instance_by_guid(this.state.subject);
@@ -265,7 +268,7 @@ class RPB extends React.Component {
               {is_a11y_mode ? (
                 <AccessibleTablePicker
                   onSelect={(id) => this.pickTable(id)}
-                  tables={_.reject(Table.store.get_all(), "reference_table")}
+                  tables={get_datasets()}
                   selected={_.get(table, "id")}
                   broken_url={broken_url}
                 />
@@ -404,10 +407,12 @@ export default class ReportBuilder extends React.Component {
     };
   }
   loadDeps({ table }) {
-    ensure_loaded({
-      table_keys: [table],
-      footnotes_for: "all",
-    }).then(() => {
+    Promise.all([
+      ensure_loaded({
+        footnotes_for: "all",
+      }),
+      table ? load_datasets([table]) : Promise.resolve(),
+    ]).then(() => {
       this.setState({
         loading: false,
       });

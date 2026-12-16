@@ -2,8 +2,9 @@ import React from "react";
 
 import { LeafSpinner } from "src/components/index";
 
-import { ensure_loaded } from "src/core/ensure_loaded";
+import { load_datasets } from "src/models/finances/dataset_rows";
 
+import { ensure_loaded } from "src/core/ensure_loaded";
 import { StandardRouteContainer } from "src/core/NavComponents";
 
 import { EstimatesExplorer } from "./scheme";
@@ -25,10 +26,12 @@ export default class EstimatesComparison extends React.Component {
     this.state = { loading: true };
   }
   componentDidMount() {
-    ensure_loaded({
-      table_keys: ["orgVoteStatEstimates"],
-      footnotes_for: "estimates",
-    }).then(() => {
+    Promise.all([
+      ensure_loaded({
+        footnotes_for: "estimates",
+      }),
+      load_datasets(["orgVoteStatEstimates"]),
+    ]).then(() => {
       this.setState({ loading: false });
     });
   }

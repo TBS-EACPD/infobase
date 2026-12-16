@@ -66,23 +66,26 @@ import {
   declare_services_missing_program_ids_panel,
 } from "src/panels/panel_declarations/index";
 
-import { ensure_loaded } from "src/core/ensure_loaded";
+import { load_datasets } from "src/models/finances/dataset_rows";
 
+import { ensure_loaded } from "src/core/ensure_loaded";
 import { services_feature_flag } from "src/core/injected_build_constants";
 
 // To be safe, ensure all used has_<data> checks are loaded.
 // Late warning panels need result counts + programFtes so they show correctly regardless of nav path.
 export const get_dept_panels = (subject) =>
-  ensure_loaded({
-    subject: subject,
-    has_results: true,
-    has_covid_data: true,
-    has_services: services_feature_flag,
-    has_people_data: true,
-    has_finance_data: true,
-    requires_result_counts: true,
-    table_keys: ["programFtes"],
-  }).then(() => ({
+  Promise.all([
+    ensure_loaded({
+      subject: subject,
+      has_results: true,
+      has_covid_data: true,
+      has_services: services_feature_flag,
+      has_people_data: true,
+      has_finance_data: true,
+      requires_result_counts: true,
+    }),
+    load_datasets(["programFtes"]),
+  ]).then(() => ({
     intro: [declare_profile_panel(), declare_portfolio_structure_intro_panel()],
     ...(subject.has_data("finance_data")
       ? {

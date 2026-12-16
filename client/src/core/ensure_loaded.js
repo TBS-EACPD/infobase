@@ -17,20 +17,9 @@ import {
 } from "src/models/results/populate_results";
 import { api_load_has_services } from "src/models/services/api_load_has_services";
 
-import { Table } from "src/tables/TableClass";
-
 import { assign_to_dev_helper_namespace } from "./assign_to_dev_helper_namespace";
 
-const load_tables = (table_set) =>
-  Promise.all(
-    _.chain(table_set)
-      .reject(_.property("loaded"))
-      .map((table) => table.load())
-      .value()
-  );
-
 function ensure_loaded({
-  table_keys = [],
   panel_keys = [],
   subject_type,
   subject,
@@ -50,14 +39,6 @@ function ensure_loaded({
   const panel_set = _.map(panel_keys, (key) =>
     PanelRegistry.lookup(key, subject_type)
   );
-
-  const table_set = _.chain([
-    ...table_keys,
-    ..._.flatMap(panel_set, "legacy_table_dependencies"),
-  ])
-    .uniqBy()
-    .map((table_key) => Table.store.lookup(table_key))
-    .value();
 
   const check_for_panel_dependency = (dependency_key) =>
     _.chain(panel_set)
@@ -161,7 +142,6 @@ function ensure_loaded({
     : Promise.resolve();
 
   return Promise.all([
-    load_tables(table_set),
     results_prom,
     result_counts_prom,
     dr_result_counts_prom,

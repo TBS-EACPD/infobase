@@ -13,6 +13,8 @@ import { declare_panel } from "src/panels/PanelRegistry";
 
 import { LeafSpinner } from "src/components/index";
 
+import { dept_has_loaded_rows } from "src/models/finances/dataset_rows";
+
 import { ensure_loaded } from "src/core/ensure_loaded";
 
 import ResultsExplorer from "./results_scheme";
@@ -116,6 +118,13 @@ export const declare_explore_results_panel = () =>
         "program_ftes",
       ],
       calculate: ({ subject }) => {
+        if (
+          subject_type === "dept" &&
+          (!dept_has_loaded_rows("programSpending", subject.id) ||
+            !dept_has_loaded_rows("programFtes", subject.id))
+        ) {
+          return false;
+        }
         return get_docs_with_data(subject, subject_type);
       },
       get_title: ({ subject }) => {

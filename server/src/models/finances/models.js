@@ -66,6 +66,8 @@ export default function (model_singleton) {
   const ProgramSobjsSchema = mongoose.Schema({
     program_id: parent_fkey_type(),
     so_num: number_type,
+    pa_last_year_5: number_type,
+    pa_last_year_4: number_type,
     pa_last_year_3: number_type,
     pa_last_year_2: number_type,
     pa_last_year: number_type,
@@ -73,6 +75,8 @@ export default function (model_singleton) {
   const ProgramVoteStatSchema = mongoose.Schema({
     program_id: parent_fkey_type(),
     vs_type: str_type,
+    pa_last_year_5: number_type,
+    pa_last_year_4: number_type,
     pa_last_year_3: number_type,
     pa_last_year_2: number_type,
     pa_last_year: number_type,

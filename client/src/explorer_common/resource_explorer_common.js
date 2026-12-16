@@ -8,7 +8,7 @@ import { run_template } from "src/models/text";
 import { ordering_sort_value } from "src/models/utils/sort_by_ordering";
 import { year_templates } from "src/models/years";
 
-import { Table } from "src/tables/TableClass";
+import { lookup_dataset } from "src/tables/dataset_catalog";
 
 const is_planning_year = (year) =>
   _.includes(year_templates.planning_years, year) ||
@@ -17,7 +17,7 @@ const is_planning_year = (year) =>
   year === "planning_year_0";
 
 const pick_table = (type) =>
-  Table.store.lookup(type === "spending" ? "programSpending" : "programFtes");
+  lookup_dataset(type === "spending" ? "programSpending" : "programFtes");
 
 const get_rows_for_subject_from_table = _.memoize(
   (subject, type, year) => {

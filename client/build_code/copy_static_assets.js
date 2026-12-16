@@ -91,14 +91,6 @@ const table_csvs = _.map(
     "org_employee_gender",
     "org_employee_region",
     "org_employee_type",
-    "org_sobjs",
-    "org_transfer_payments",
-    "org_vote_stat_estimates",
-    "org_vote_stat_pa",
-    "program_ftes",
-    "program_sobjs",
-    "program_spending",
-    "program_vote_stat",
   ],
   (name) => public_dir_prefixer(`${name}.csv`)
 );

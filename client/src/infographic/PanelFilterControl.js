@@ -12,7 +12,7 @@ import {
 } from "src/components/index";
 
 import { tertiaryColor } from "src/style_constants/index";
-import { Table } from "src/tables/TableClass";
+import { lookup_dataset } from "src/tables/dataset_catalog";
 
 import text from "./PanelFilterControl.yaml";
 
@@ -82,7 +82,7 @@ export default class PanelFilterControl extends React.Component {
     const tags = _.chain(table_tags)
       .map((active, table_id) => ({
         id: table_id,
-        label: Table.store.lookup(table_id).name,
+        label: lookup_dataset(table_id).name,
         active,
       }))
       .sortBy("label")

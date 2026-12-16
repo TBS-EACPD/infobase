@@ -6,6 +6,7 @@ import { withRouter } from "react-router";
 import { AlertBanner } from "src/components/AlertBanner/AlertBanner";
 import { MultiColumnList } from "src/components/misc_util_components";
 
+import { load_datasets } from "src/models/finances/dataset_rows";
 import {
   result_docs_in_tabling_order,
   get_late_results_orgs,
@@ -378,10 +379,12 @@ const StandardRouteContainerInner = class StandardRouteContainerInner extends Re
     const { match } = this.props;
     if (!ROUTES_WITH_LATE_WARNINGS.test(match.path)) return;
     if (this.state.late_warning_data_loaded) return;
-    ensure_loaded({
-      table_keys: ["programFtes"],
-      requires_result_counts: true,
-    }).then(() => {
+    Promise.all([
+      ensure_loaded({
+        requires_result_counts: true,
+      }),
+      load_datasets(["programFtes"]),
+    ]).then(() => {
       if (this._mounted) {
         this.setState({ late_warning_data_loaded: true });
       }

@@ -12,6 +12,7 @@ import { create_text_maker_component, LeafSpinner } from "src/components/index";
 import { set_pinned_content_local_storage } from "src/components/PinnedContent/PinnedContent";
 import { SOME_THINGS_TO_KEEP_IN_MIND_STORAGE_KEY } from "src/components/PinnedFAQ/PinnedFAQ";
 
+import { load_datasets } from "src/models/finances/dataset_rows";
 import { promisedSingleService } from "src/models/services/queries";
 
 import {
@@ -327,14 +328,28 @@ class Infographic extends React.Component {
           const potential_panel_keys =
             subject_panels_by_bubble_id[active_bubble_id];
 
-          return ensure_loaded({
-            panel_keys: potential_panel_keys,
-            subject_type,
-            subject: subject,
-            // TODO, this is a hacky patch, need a good API for infographic levels to declare if/how to load footnotes, etc...
-            // Maybe make all this pre-loading the responsibility of individual get_panels_for_subject promises?
-            footnotes_for: subject_type !== "service" && subject,
-          }).then(() => {
+          const dataset_ids = _.chain(potential_panel_keys)
+            .map(
+              (panel_key) =>
+                PanelRegistry.lookup(panel_key, subject_type)
+                  .legacy_table_dependencies
+            )
+            .flatten()
+            .uniq()
+            .compact()
+            .value();
+
+          return Promise.all([
+            ensure_loaded({
+              panel_keys: potential_panel_keys,
+              subject_type,
+              subject: subject,
+              // TODO, this is a hacky patch, need a good API for infographic levels to declare if/how to load footnotes, etc...
+              // Maybe make all this pre-loading the responsibility of individual get_panels_for_subject promises?
+              footnotes_for: subject_type !== "service" && subject,
+            }),
+            load_datasets(dataset_ids),
+          ]).then(() => {
             const active_index = _.findIndex(subject_bubble_defs, {
               id: active_bubble_id,
             });

@@ -4,8 +4,9 @@ import React from "react";
 import { InfographicPanel } from "src/panels/panel_declarations/InfographicPanel";
 import { declare_panel } from "src/panels/PanelRegistry";
 
-import { SingleTagResourceExplorer } from "./rooted_resource_scheme";
+import { lookup_dataset } from "src/tables/dataset_catalog";
 
+import { SingleTagResourceExplorer } from "./rooted_resource_scheme";
 import { text_maker, actual_year, planning_year } from "./utils";
 
 export const declare_resource_structure_panel = () =>
@@ -18,8 +19,8 @@ export const declare_resource_structure_panel = () =>
       legacy_table_dependencies: ["programSpending", "programFtes"],
       get_dataset_keys: () => ["program_spending", "program_ftes"],
 
-      calculate: ({ subject, tables }) => {
-        const { programSpending } = tables;
+      calculate: ({ subject }) => {
+        const programSpending = lookup_dataset("programSpending");
 
         const has_some_program_spending_for_year = (resource_year) =>
           _.some(subject.programs, (program) =>

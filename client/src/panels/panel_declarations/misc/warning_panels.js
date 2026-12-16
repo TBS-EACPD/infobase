@@ -13,6 +13,7 @@ import {
 } from "src/components/index";
 
 import { isSpecialWarrants } from "src/models/estimates";
+import { dept_has_loaded_rows } from "src/models/finances/dataset_rows";
 
 import dynamic_footnote_text from "src/models/footnotes/dynamic_footnotes.yaml";
 import * as Results from "src/models/results";
@@ -388,13 +389,20 @@ export const declare_late_results_warning_panel = () =>
           return {
             ...late_panel_config,
 
-            calculate: ({ subject }) =>
-              _.chain(docs_with_late_orgs)
+            calculate: ({ subject }) => {
+              if (
+                subject_type === "dept" &&
+                !dept_has_loaded_rows("programFtes", subject.id)
+              ) {
+                return false;
+              }
+              return _.chain(docs_with_late_orgs)
                 .flatMap("late_results_orgs")
                 .includes(
                   subject_type === "dept" ? subject.id : subject.dept.id
                 )
-                .value(),
+                .value();
+            },
             render({ subject }) {
               const per_doc_inner_content = (result_doc) => {
                 return (
@@ -461,11 +469,18 @@ const get_declare_late_resources_panel =
             return {
               ...late_panel_config,
 
-              calculate: ({ subject }) =>
-                _.includes(
+              calculate: ({ subject }) => {
+                if (
+                  subject_type === "dept" &&
+                  !dept_has_loaded_rows("programFtes", subject.id)
+                ) {
+                  return false;
+                }
+                return _.includes(
                   get_orgs(),
                   subject_type === "dept" ? subject.id : subject.dept.id
-                ),
+                );
+              },
               render: () => (
                 <WarningPanel banner_class="warning">
                   <TM
