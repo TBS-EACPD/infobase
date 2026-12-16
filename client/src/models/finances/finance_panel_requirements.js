@@ -30,11 +30,10 @@ export const FINANCE_PANEL_REQUIREMENTS = {
       ["org_vote_stat_pa", "org_vote_stat_estimates", "program_spending"],
       ["org_vote_stat_pa"]
     ),
-    dept: req([
-      "org_vote_stat_pa",
-      "org_vote_stat_estimates",
-      "program_spending",
-    ]),
+    dept: req(
+      ["org_vote_stat_pa", "org_vote_stat_estimates", "program_spending"],
+      ["org_vote_stat_pa"]
+    ),
   },
   in_year_voted_stat_split: {
     gov: req([], ["org_vote_stat_estimates"]),
