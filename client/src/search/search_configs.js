@@ -8,7 +8,7 @@ import { Dept, Gov, Program, CRSO, ProgramTag } from "src/models/subjects";
 import { trivial_text_maker } from "src/models/text";
 
 import { textColor } from "src/style_constants/index";
-import { Table } from "src/tables/TableClass";
+import { get_datasets } from "src/tables/dataset_catalog";
 
 import {
   get_simplified_search_phrase,
@@ -309,8 +309,7 @@ const datasets = {
   menu_content_function: default_menu_content_function,
   query: (search_phrase) =>
     Promise.resolve(
-      _.chain(Table.store.get_all())
-        .reject("reference_table")
+      _.chain(get_datasets())
         .map((t) => ({
           name: t.name,
           flat_tag_titles: _.chain(t.tags)

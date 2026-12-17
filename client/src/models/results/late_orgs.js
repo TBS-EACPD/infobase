@@ -10,7 +10,7 @@ import { Dept } from "src/models/subjects";
 import { run_template } from "src/models/text";
 import { year_templates } from "src/models/years";
 
-import { Table } from "src/tables/TableClass";
+import { lookup_dataset } from "src/tables/dataset_catalog";
 
 import {
   ResultCounts,
@@ -79,9 +79,8 @@ const detect_late_resources_orgs = () => {
 
 const detect_late_actual_fte_orgs = () => {
   try {
-    const table =
-      Table.store.has("programFtes") && Table.store.lookup("programFtes");
-    if (!table || !table.data || _.isEmpty(table.data)) return [];
+    const table = lookup_dataset("programFtes");
+    if (!table.loaded || !table.data || _.isEmpty(table.data)) return [];
 
     const expected = get_expected_results_depts();
     if (_.isEmpty(expected)) return [];
@@ -102,9 +101,8 @@ const detect_late_actual_fte_orgs = () => {
 
 const detect_late_planned_fte_orgs = () => {
   try {
-    const table =
-      Table.store.has("programFtes") && Table.store.lookup("programFtes");
-    if (!table || !table.data || _.isEmpty(table.data)) return [];
+    const table = lookup_dataset("programFtes");
+    if (!table.loaded || !table.data || _.isEmpty(table.data)) return [];
 
     const expected = get_expected_planned_resources_depts();
     if (_.isEmpty(expected)) return [];
@@ -197,9 +195,8 @@ export const get_late_planned_fte_orgs = ({
 };
 
 export const late_warning_data_ready = () => {
-  const table =
-    Table.store.has("programFtes") && Table.store.lookup("programFtes");
-  return !_.isEmpty(ResultCounts.data) && !!(table && table.loaded);
+  const table = lookup_dataset("programFtes");
+  return !_.isEmpty(ResultCounts.data) && !!table.loaded;
 };
 
 /** Late-dept count for DRR gov panel: late results + temp_untabled (manual only). */

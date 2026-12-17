@@ -19,7 +19,7 @@ import {
   cached_property,
   bound,
 } from "src/general_utils";
-import { Table } from "src/tables/TableClass";
+import { lookup_dataset } from "src/tables/dataset_catalog";
 
 import EstimatesExplorerComponent from "./EstimatesExplorerComponent";
 import {
@@ -133,7 +133,7 @@ const get_doc_code_breakdowns = (rows) =>
 const key_for_table_row = (row) => `${row.dept}-${row.votenum}-${row.desc}`;
 
 const get_keys_in_sups = (include_stat) =>
-  _.chain(Table.store.lookup("orgVoteStatEstimates").data)
+  _.chain(lookup_dataset("orgVoteStatEstimates").data)
     .thru(
       include_stat
         ? _.identity
@@ -161,7 +161,7 @@ const calculate_percent_value = (current_value, comparison_value) => {
 function get_data_by_org(include_stat) {
   const keys_in_sups = get_keys_in_sups(include_stat);
 
-  const data = _.chain(Table.store.lookup("orgVoteStatEstimates").data)
+  const data = _.chain(lookup_dataset("orgVoteStatEstimates").data)
     .thru(
       include_stat
         ? _.identity
@@ -299,7 +299,7 @@ const get_category_children = (rows) =>
 function get_data_by_item_types() {
   const keys_in_sups = get_keys_in_sups(true);
 
-  const nested_data = _.chain(Table.store.lookup("orgVoteStatEstimates").data)
+  const nested_data = _.chain(lookup_dataset("orgVoteStatEstimates").data)
     .thru((rows) => {
       const { v: vote_rows, s: stat_rows } = _.groupBy(
         rows,

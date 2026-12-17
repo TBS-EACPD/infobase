@@ -9,8 +9,8 @@ import { PanelRenderer } from "src/panels/PanelRenderer";
 
 import { LeafSpinner } from "src/components/index";
 
+import { load_datasets } from "src/models/finances/dataset_rows";
 import { Dept, Program, Gov, CRSO, ProgramTag } from "src/models/subjects";
-
 import { create_text_maker } from "src/models/text";
 
 import { ensure_loaded } from "src/core/ensure_loaded";
@@ -203,12 +203,15 @@ export default class PanelInventory extends React.Component {
     };
   }
   loadDeps({ subject, panel }) {
-    ensure_loaded({
-      panel_keys: [panel.key],
-      subject_type: subject.subject_type,
-      subject,
-      footnotes_for: subject,
-    }).then(() => {
+    Promise.all([
+      ensure_loaded({
+        panel_keys: [panel.key],
+        subject_type: subject.subject_type,
+        subject,
+        footnotes_for: subject,
+      }),
+      load_datasets(panel.legacy_table_dependencies || []),
+    ]).then(() => {
       this.setState({ loading: false });
     });
   }

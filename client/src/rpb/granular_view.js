@@ -97,6 +97,12 @@ class GranularView extends React.Component {
         .fromPairs()
         .value();
 
+      // Grouped rows other than "by organization" combine many departments, so
+      // they have no dept id to look up.
+      if (!grouping_default_or_dept) {
+        return filtered_columns;
+      }
+
       const org = Dept.store.lookup(row.dept);
 
       const planning_years = [
@@ -112,15 +118,11 @@ class GranularView extends React.Component {
         });
       }
 
-      if (grouping_default_or_dept) {
-        return {
-          dept: org.name,
-          legal_title: org.legal_title ? org.legal_title : org.name,
-          ...filtered_columns,
-        };
-      } else {
-        return filtered_columns;
-      }
+      return {
+        dept: org.name,
+        legal_title: org.legal_title ? org.legal_title : org.name,
+        ...filtered_columns,
+      };
     });
 
     const column_configs = {

@@ -1,5 +1,4 @@
 import { sum } from "d3-array";
-import { csvParseRows } from "d3-dsv";
 import _ from "lodash";
 
 import { Dept, Gov } from "src/models/subjects";
@@ -14,10 +13,6 @@ import { make_store } from "src/models/utils/make_store";
 import { assign_to_dev_helper_namespace } from "src/core/assign_to_dev_helper_namespace";
 import { formats } from "src/core/format";
 import { lang } from "src/core/injected_build_constants";
-
-import { get_static_url, make_request } from "src/request_utils";
-
-const table_id_to_csv_path = (table_id) => `csv/${_.snakeCase(table_id)}.csv`;
 
 function add_child(x) {
   // this === a column parent
@@ -52,40 +47,6 @@ export function filter_row_by_subj(row, subject) {
     default: {
       throw new Error("Subject type is not valid.");
     }
-  }
-}
-
-class Mapper {
-  constructor(def) {
-    this.def = def;
-    if (def.dept_is_not_index_0) {
-      //certain tables don't report at the department level, this hack accomodates them
-      this.map = this._non_default_map;
-    }
-  }
-  get key() {
-    return this.def.id;
-  }
-  get mapper() {
-    return this.def.mapper;
-  }
-  get sort() {
-    return this.def.sort || _.identity;
-  }
-  get lang() {
-    //mappers deal with data entry, they need to know about language.
-    return lang;
-  }
-  map(row) {
-    // remap to orgIDs
-    if (row[0] !== "ZGOC") {
-      row[0] = Dept.store.lookup(row[0]).id;
-    }
-    // row.slice creates a copy of an array
-    return this.mapper(row.slice());
-  }
-  _non_default_map(row) {
-    return this.mapper(row.slice());
   }
 }
 
@@ -490,109 +451,25 @@ export class Table {
         col.fully_qualified_name = run_template(name);
       });
   }
-  populate_with_data(data) {
-    data = _.trim(data);
-    const row_transf = this.get_row_func();
-    const parsed_data = csvParseRows(data);
+  populate_with_row_objects(rows) {
+    if (this.subject_type === "program") {
+      this.programs = new Map();
+    } else if (this.subject_type === "crso") {
+      this.crs = new Map();
+    }
 
-    data = _.chain(parsed_data)
-      .tail()
-      .map(row_transf)
-      .each((row) => this.process_mapped_row(row))
-      .groupBy((row) => row.dept === "ZGOC")
-      .value();
-    this.csv_headers = _.head(parsed_data);
-    this.data = data[false];
-    this.GOC = data[true];
+    _.each(rows, (row) => this.process_mapped_row(row));
 
-    this.depts = {};
-
-    _.each(this.data, (row) => {
-      if (!this.depts[row.dept]) {
-        this.depts[row.dept] = [row];
-      } else {
-        this.depts[row.dept].push(row);
-      }
-    });
-
+    const [goc_rows, data_rows] = _.partition(
+      rows,
+      (row) => row.dept === "ZGOC"
+    );
+    this.data = data_rows;
+    this.GOC = goc_rows;
+    this.depts = _.groupBy(data_rows, "dept");
     this.q = query_adapter;
     this.get_sum_cols_by_grouped_data_func();
-  }
-  //TODO: optimize and clarify this
-  get_row_func() {
-    var mapper = new Mapper(this);
-    return (row, index) => {
-      //apply the mapper
-
-      var mapped_row = mapper.map(row);
-      // turn the array of data into an object with keys based on the defined columns
-      var row_obj = _.zipObject(this.unique_headers, mapped_row);
-      _.toPairs(row_obj).forEach((pair) => {
-        const [key, val] = pair;
-        const type = this.col_from_nick(key).type;
-        // in case we have numbers represented as string, we'll convert them to integers
-        // need to handle custom cases of '.', '', and '-'
-        if (
-          _.includes(
-            [
-              "percentage",
-              "decimal",
-              "decimal1",
-              "decimal2",
-              "percentage1",
-              "percentage2",
-              "dollar",
-            ],
-            type
-          ) &&
-          !_.isNaN(parseFloat(val))
-        ) {
-          row_obj[key] = parseFloat(val);
-        } else if (
-          (type === "big_int" || type === "int") &&
-          !_.isNaN(parseFloat(val))
-        ) {
-          row_obj[key] = parseFloat(val);
-        } else if (
-          _.includes([".", "", "-"], val) &&
-          _.includes(
-            [
-              "percentage",
-              "decimal",
-              "decimal1",
-              "decimal2",
-              "percentage1",
-              "percentage2",
-              "big_int",
-              "big_int",
-              "int",
-              "dollar",
-            ],
-            type
-          )
-        ) {
-          row_obj[key] = 0;
-        }
-      });
-      _.toPairs(row_obj).forEach(([key, _val]) => {
-        const col = this.col_from_nick(key);
-        if (col.formula && _.isUndefined(col.formula.default)) {
-          row_obj[key] = col.formula(row_obj);
-        }
-      });
-
-      row_obj.csv_index = index;
-
-      return row_obj;
-    };
-  }
-  load() {
-    return make_request(get_static_url(table_id_to_csv_path(this.id)))
-      .then((resp) => resp.text())
-      .then((data) => {
-        this.populate_with_data(data);
-        this.loaded = true;
-      });
+    this.loaded = true;
   }
 }
 

@@ -3,7 +3,8 @@ import React from "react";
 
 import { LeafSpinner } from "src/components/index";
 
-import { ensure_loaded } from "src/core/ensure_loaded";
+import { load_datasets } from "src/models/finances/dataset_rows";
+
 import { StandardRouteContainer } from "src/core/NavComponents";
 
 import {
@@ -45,9 +46,7 @@ export default class TagExplorer extends React.Component {
     this.state = { loading: true };
   }
   componentDidMount() {
-    ensure_loaded({
-      table_keys: ["programSpending", "programFtes"],
-    }).then(() => {
+    load_datasets(["programSpending", "programFtes"]).then(() => {
       this.setState({ loading: false });
     });
   }

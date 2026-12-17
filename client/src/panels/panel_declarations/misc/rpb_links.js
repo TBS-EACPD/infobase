@@ -7,7 +7,11 @@ import { declare_panel } from "src/panels/PanelRegistry";
 import { create_text_maker_component, CardList } from "src/components/index";
 
 import { rpb_link } from "src/rpb/rpb_link";
-import { Table } from "src/tables/TableClass";
+import {
+  get_datasets,
+  has_dataset,
+  lookup_dataset,
+} from "src/tables/dataset_catalog";
 
 import text from "./rpb_links.yaml";
 
@@ -44,8 +48,7 @@ export const declare_links_to_rpb_panel = () =>
             ...common_panel_config,
 
             render({ title, subject }) {
-              const list_args = _.chain(Table.store.get_all())
-                .reject("reference_table")
+              const list_args = _.chain(get_datasets())
                 .groupBy(get_table_type)
                 .map((group_of_tables, table_type_title) => ({
                   display: (
@@ -86,7 +89,7 @@ export const declare_links_to_rpb_panel = () =>
 
             render({ title, subject }) {
               const list_args = _.chain(subject.table_ids)
-                .map((id) => Table.store.has(id) && Table.store.lookup(id))
+                .map((id) => has_dataset(id) && lookup_dataset(id))
                 .compact()
                 .groupBy(get_table_type)
                 .map((group_of_tables, table_type_title) => ({

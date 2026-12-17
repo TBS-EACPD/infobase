@@ -9,7 +9,7 @@ import { TransitionGroup, CSSTransition } from "react-transition-group";
 
 import { AlertBanner, TagCloud } from "src/components/index";
 
-import { Table } from "src/tables/TableClass";
+import { get_datasets } from "src/tables/dataset_catalog";
 
 import { TextMaker, text_maker } from "./rpb_text_provider";
 import {
@@ -66,8 +66,7 @@ class TablePicker extends React.Component {
       active_concepts: [],
     };
 
-    this.tables = _.chain(Table.store.get_all())
-      .reject("reference_table")
+    this.tables = _.chain(get_datasets())
       .map((t) => ({
         id: t.id,
         display: t.name,
@@ -78,8 +77,7 @@ class TablePicker extends React.Component {
       .value();
 
     //note that a concept without tables will not get included here.
-    this.linkage = _.chain(Table.store.get_all())
-      .reject("reference_table")
+    this.linkage = _.chain(get_datasets())
       .map((table_obj) =>
         _.map(_.filter(table_obj.tags, concept_filter), (concept) => ({
           table_id: table_obj.id,

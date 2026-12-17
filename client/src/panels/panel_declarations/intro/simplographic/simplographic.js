@@ -26,6 +26,8 @@ import {
 
 import { infographic_href_template, rpb_link } from "src/link_utils";
 
+import { lookup_dataset } from "src/tables/dataset_catalog";
+
 import simplographic_text from "./simplographic.yaml";
 import "./simplographic.scss";
 
@@ -194,8 +196,8 @@ export const declare_simplographic_panel = () =>
       legacy_table_dependencies: ["orgVoteStatPa"],
       get_dataset_keys: () => ["org_vote_stat"],
       get_title: () => text_maker("simplographic_title"),
-      calculate: ({ tables }) => {
-        const { orgVoteStatPa } = tables;
+      calculate: () => {
+        const orgVoteStatPa = lookup_dataset("orgVoteStatPa");
         const gov_exp_pa_last_year = orgVoteStatPa
           .q()
           .sum("{{pa_last_year}}exp");

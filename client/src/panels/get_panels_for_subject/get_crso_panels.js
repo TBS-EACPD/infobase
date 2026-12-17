@@ -27,18 +27,22 @@ import {
   declare_crso_by_prog_exp_panel,
 } from "src/panels/panel_declarations/index";
 
+import { load_datasets } from "src/models/finances/dataset_rows";
+
 import { ensure_loaded } from "src/core/ensure_loaded";
 
 // To be safe, ensure all used has_<data> checks are loaded.
 // Late warning panels need result counts + programFtes so they show correctly regardless of nav path.
 export const get_crso_panels = (subject) =>
-  ensure_loaded({
-    subject: subject,
-    has_results: true,
-    has_finance_data: true,
-    requires_result_counts: true,
-    table_keys: ["programFtes"],
-  }).then(() => ({
+  Promise.all([
+    ensure_loaded({
+      subject: subject,
+      has_results: true,
+      has_finance_data: true,
+      requires_result_counts: true,
+    }),
+    load_datasets(["programFtes"]),
+  ]).then(() => ({
     intro: [
       declare_dead_crso_warning_panel(),
       declare_profile_panel(),

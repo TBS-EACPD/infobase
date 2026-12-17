@@ -39,7 +39,7 @@ Listed are the modules/directories that will be encountered in the client `src` 
 - `search`: this is for search specifc components. (See the search bar on the home page or the glossary page)
 - `Survey`: this is for the survey specific components (See feedback/report a problem button at the bottom of the pages). Also contains the "survey" page/router
 - `svg`: this is where raw svg icons are stored - anything that needs to be rendered before JavaScript is loaded is stored here. Also see `icons`
-- `tables`: this is where the meta data for tables in `rpb` is stored
+- `tables`: report-builder column catalog (headers, groupings, and dataset text). Row data comes from the finance GraphQL API
 - `TagExplorer`: this is where files for the "Tag Explorer" subapp exist
 - `TextDiff`: this is where files for the experimental subapp "Indicator Text Comparison Tool" exists. (Visit InfoLab on website to find this)
 - `TreeMap`: this is where files for the subapp "TreeMap" exist

@@ -21,7 +21,7 @@ import { rpb_link } from "src/rpb/rpb_link";
 
 import { textLightColor } from "src/style_constants/index";
 
-import { Table } from "src/tables/TableClass";
+import { get_datasets } from "src/tables/dataset_catalog";
 
 import { get_glossary_items_by_letter } from "./glossary_utils";
 
@@ -32,7 +32,7 @@ import "./glossary.scss";
 
 const { text_maker, TM } = create_text_maker_component(glossary_text);
 
-const tables = Table.store.get_all();
+const tables = get_datasets();
 const table_links_by_tag = _.chain(tables)
   .flatMap("tags")
   .uniq()

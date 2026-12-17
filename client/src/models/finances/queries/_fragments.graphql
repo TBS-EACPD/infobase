@@ -68,7 +68,10 @@ fragment OrgVoteStatEstimatesFields on OrgVoteStatEstimates {
 }
 
 fragment ProgramVoteStatFields on ProgramVoteStat {
+  program_id
   vs_type
+  pa_last_year_5
+  pa_last_year_4
   pa_last_year_3
   pa_last_year_2
   pa_last_year
@@ -87,9 +90,27 @@ fragment OrgSobjsFields on OrgSobjs {
 fragment ProgramSobjsFields on ProgramSobjs {
   program_id
   so_num
+  pa_last_year_5
+  pa_last_year_4
   pa_last_year_3
   pa_last_year_2
   pa_last_year
+}
+
+fragment OrgTransferPaymentsFullFields on OrgTransferPayments {
+  dept_code
+  type
+  name
+  pa_last_year_5_auth
+  pa_last_year_4_auth
+  pa_last_year_3_auth
+  pa_last_year_2_auth
+  pa_last_year_1_auth
+  pa_last_year_5_exp
+  pa_last_year_4_exp
+  pa_last_year_3_exp
+  pa_last_year_2_exp
+  pa_last_year_1_exp
 }
 
 fragment OrgTransferPaymentsFields on OrgTransferPayments {

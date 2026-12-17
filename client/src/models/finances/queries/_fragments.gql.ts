@@ -11,11 +11,13 @@ export type OrgVoteStatPaFieldsFragment = { __typename?: 'OrgVoteStatPa', dept_c
 
 export type OrgVoteStatEstimatesFieldsFragment = { __typename?: 'OrgVoteStatEstimates', dept_code?: string | null, vote_num?: string | null, vs_type?: number | null, name?: string | null, doc?: string | null, est_last_year_4?: number | null, est_last_year_3?: number | null, est_last_year_2?: number | null, est_last_year?: number | null, est_in_year?: number | null };
 
-export type ProgramVoteStatFieldsFragment = { __typename?: 'ProgramVoteStat', vs_type?: string | null, pa_last_year_3?: number | null, pa_last_year_2?: number | null, pa_last_year?: number | null };
+export type ProgramVoteStatFieldsFragment = { __typename?: 'ProgramVoteStat', program_id?: string | null, vs_type?: string | null, pa_last_year_5?: number | null, pa_last_year_4?: number | null, pa_last_year_3?: number | null, pa_last_year_2?: number | null, pa_last_year?: number | null };
 
 export type OrgSobjsFieldsFragment = { __typename?: 'OrgSobjs', dept_code?: string | null, so_num?: number | null, pa_last_year_5?: number | null, pa_last_year_4?: number | null, pa_last_year_3?: number | null, pa_last_year_2?: number | null, pa_last_year_1?: number | null };
 
-export type ProgramSobjsFieldsFragment = { __typename?: 'ProgramSobjs', program_id?: string | null, so_num?: number | null, pa_last_year_3?: number | null, pa_last_year_2?: number | null, pa_last_year?: number | null };
+export type ProgramSobjsFieldsFragment = { __typename?: 'ProgramSobjs', program_id?: string | null, so_num?: number | null, pa_last_year_5?: number | null, pa_last_year_4?: number | null, pa_last_year_3?: number | null, pa_last_year_2?: number | null, pa_last_year?: number | null };
+
+export type OrgTransferPaymentsFullFieldsFragment = { __typename?: 'OrgTransferPayments', dept_code?: string | null, type?: string | null, name?: string | null, pa_last_year_5_auth?: number | null, pa_last_year_4_auth?: number | null, pa_last_year_3_auth?: number | null, pa_last_year_2_auth?: number | null, pa_last_year_1_auth?: number | null, pa_last_year_5_exp?: number | null, pa_last_year_4_exp?: number | null, pa_last_year_3_exp?: number | null, pa_last_year_2_exp?: number | null, pa_last_year_1_exp?: number | null };
 
 export type OrgTransferPaymentsFieldsFragment = { __typename?: 'OrgTransferPayments', dept_code?: string | null, type?: string | null, name?: string | null, pa_last_year_5_exp?: number | null, pa_last_year_4_exp?: number | null, pa_last_year_3_exp?: number | null, pa_last_year_2_exp?: number | null, pa_last_year_1_exp?: number | null };
 
@@ -95,7 +97,10 @@ export const OrgVoteStatEstimatesFieldsFragmentDoc = gql`
     `;
 export const ProgramVoteStatFieldsFragmentDoc = gql`
     fragment ProgramVoteStatFields on ProgramVoteStat {
+  program_id
   vs_type
+  pa_last_year_5
+  pa_last_year_4
   pa_last_year_3
   pa_last_year_2
   pa_last_year
@@ -116,9 +121,28 @@ export const ProgramSobjsFieldsFragmentDoc = gql`
     fragment ProgramSobjsFields on ProgramSobjs {
   program_id
   so_num
+  pa_last_year_5
+  pa_last_year_4
   pa_last_year_3
   pa_last_year_2
   pa_last_year
+}
+    `;
+export const OrgTransferPaymentsFullFieldsFragmentDoc = gql`
+    fragment OrgTransferPaymentsFullFields on OrgTransferPayments {
+  dept_code
+  type
+  name
+  pa_last_year_5_auth
+  pa_last_year_4_auth
+  pa_last_year_3_auth
+  pa_last_year_2_auth
+  pa_last_year_1_auth
+  pa_last_year_5_exp
+  pa_last_year_4_exp
+  pa_last_year_3_exp
+  pa_last_year_2_exp
+  pa_last_year_1_exp
 }
     `;
 export const OrgTransferPaymentsFieldsFragmentDoc = gql`

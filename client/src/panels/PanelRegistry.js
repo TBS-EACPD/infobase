@@ -7,8 +7,6 @@ import { Sources } from "src/models/metadata/Sources";
 
 import { assign_to_dev_helper_namespace } from "src/core/assign_to_dev_helper_namespace";
 
-import { Table } from "src/tables/TableClass";
-
 const panel_store = {};
 
 export class PanelRegistry {
@@ -78,7 +76,7 @@ export class PanelRegistry {
 
     // Wrap provided callbacks with memoization and currying
     this.calculate = _.memoize(
-      (subject) => panel_def.calculate({ subject, tables: this.tables }),
+      (subject) => panel_def.calculate({ subject }),
       ({ guid }) => guid
     );
 
@@ -133,27 +131,8 @@ export class PanelRegistry {
     );
   }
 
-  get tables() {
-    return _.chain(this.legacy_table_dependencies)
-      .map((table_id) => [table_id, Table.store.lookup(table_id)])
-      .fromPairs()
-      .value();
-  }
-
   is_panel_valid_for_subject(subject) {
     if (this.subject_type !== subject.subject_type) {
-      return false;
-    }
-
-    // Enforces that panels with table dependencies actually have data for the given subject, unless they're explicitly ok with "missing info"
-    // TODO: This is something panels should handle themselves. Troublesome that the PanelRegistry
-    // makes this sort of check for dept tables but not CR or program tables. One way or another, this
-    // will go away when we drop tables all together
-    if (
-      this.subject_type === "dept" &&
-      this.missing_info !== "ok" &&
-      _.some(this.tables, ({ depts }) => depts && !depts[subject.id])
-    ) {
       return false;
     }
 

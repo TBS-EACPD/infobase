@@ -194,7 +194,9 @@ export type Gov = {
   pr_target_counts_granular?: Maybe<Array<Maybe<AllDocResultCount>>>;
   pr_target_counts_summary?: Maybe<Array<Maybe<AllDocResultCount>>>;
   program_fte?: Maybe<Array<Maybe<ProgramFte>>>;
+  program_sobjs?: Maybe<Array<Maybe<ProgramSobjs>>>;
   program_spending?: Maybe<Array<Maybe<ProgramSpending>>>;
+  program_vote_stat?: Maybe<Array<Maybe<ProgramVoteStat>>>;
   service_summary?: Maybe<ServiceSummary>;
   subject_type?: Maybe<Scalars['String']>;
   target_counts?: Maybe<ResultCount>;
@@ -507,6 +509,8 @@ export type ProgramSobjs = {
   pa_last_year?: Maybe<Scalars['Float']>;
   pa_last_year_2?: Maybe<Scalars['Float']>;
   pa_last_year_3?: Maybe<Scalars['Float']>;
+  pa_last_year_4?: Maybe<Scalars['Float']>;
+  pa_last_year_5?: Maybe<Scalars['Float']>;
   program_id?: Maybe<Scalars['String']>;
   so_num?: Maybe<Scalars['Float']>;
 };
@@ -530,6 +534,9 @@ export type ProgramVoteStat = {
   pa_last_year?: Maybe<Scalars['Float']>;
   pa_last_year_2?: Maybe<Scalars['Float']>;
   pa_last_year_3?: Maybe<Scalars['Float']>;
+  pa_last_year_4?: Maybe<Scalars['Float']>;
+  pa_last_year_5?: Maybe<Scalars['Float']>;
+  program_id?: Maybe<Scalars['String']>;
   vs_type?: Maybe<Scalars['String']>;
 };
 
