@@ -361,9 +361,7 @@ const map_program_vote_stat = (source) => {
   const row = program_key_fields(source.program_id, {
     include_program_id: false,
   });
-  row.vote_stat = trivial_text_maker(
-    source.vs_type === "V" ? "voted" : "stat"
-  );
+  row.vote_stat = trivial_text_maker(source.vs_type === "V" ? "voted" : "stat");
   copy_year_values(row, source, PA_YEARS);
   return row;
 };

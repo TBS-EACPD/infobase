@@ -1,5 +1,10 @@
 import type { NormalizedCacheObject } from "@apollo/client";
-import { InMemoryCache, ApolloClient, HttpLink, useQuery } from "@apollo/client";
+import {
+  InMemoryCache,
+  ApolloClient,
+  HttpLink,
+  useQuery,
+} from "@apollo/client";
 import { BatchHttpLink } from "@apollo/client/link/batch-http/index";
 import type { DocumentNode } from "graphql";
 import _ from "lodash";
@@ -140,7 +145,8 @@ export function get_client() {
   return client;
 }
 
-let unbatched_client: undefined | ApolloClient<NormalizedCacheObject> = undefined;
+let unbatched_client: undefined | ApolloClient<NormalizedCacheObject> =
+  undefined;
 // Full-dataset loads stay off BatchHttpLink. A gov-wide dump mixed into a
 // panel batch becomes a unique URL, misses the browser cache, and holds the
 // smaller query until the large one finishes.
